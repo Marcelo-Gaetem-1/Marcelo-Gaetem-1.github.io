@@ -2,12 +2,19 @@
 // ---------- Text in Spanish. English lives in index.html. ----------
 const es = {
   skip:"Ir a los proyectos", navWork:"Proyectos", navExp:"Experiencia", navWri:"Documentos", navContact:"Contacto",
-  h1:"Diseño soluciones Salesforce y dejo escrito por qué.",
-  lead:"Trabajo con clientes de banca en GFT Technologies, en Chile, y antes estuve en Deloitte. Estoy certificado como Agentforce Specialist y Data 360 Consultant, y uso código solo donde la plataforma no alcanza.",
-  cta:"Ver mi CV (PDF)", cvL:"CV (PDF)", cta2:"Ver los proyectos",
-  open:"Abierto a roles de consultor, desarrollador y arquitecto. Remoto o híbrido, en LATAM o global.",
+  h1:"Tus datos ya saben la respuesta. Yo les enseño a hablar.",
+  lead:"He trabajado con Salesforce en empresas de energía, minería y banca en Chile. En mis proyectos propios construyo con datos y agentes de IA. Aquí tienes cuatro ideas para jugar.",
+  cta:"Ver mi CV (PDF)", cvL:"CV (PDF)",
+  t1:"¿Quién es quién?", t2:"¿Hablas chileno?", t3:"¿Construir o comprar?", t4:"¿A quién llamo?",
+  qzT:"Escribe un cliente chileno. ¿Qué dijo?", qzP:"Les di estas frases a modelos de IA. Veamos si te va mejor.",
+  byT:"Una distribuidora quiere una tienda online. ¿La construyes?", byP:"En cada pedido, decide: usar lo que Salesforce ya trae o escribir código.",
+  clT:"Un cliente deja de moverse. ¿Cuándo lo llamas?", clP:"Mueve la regla y mira quién entra a la lista.", clB:"Saldo desde", clD:"Días sin movimiento",
+  ce1:"AI Associate (2024, ya retirada por Salesforce)", ce2:"Inglés intermedio, Voxy (2026)",
+  e2f:"Clientes de energía y minería. Entré por Marketing Cloud y crecí a Sales y Service Cloud.",
+  e2d:"Participé en la salida a producción de una migración de Marketing Cloud: automatizaciones, journeys y monitoreo.",
+  e2e:"Trabajé en cotización (CPQ) y flujos de aprobación, y estandaricé nombres de contratos en cuatro países.",
   demoT:"Cuatro registros de un banco. ¿Cuántos clientes son?",
-  demoP:"Elige la regla que decide qué registros son la misma persona. Es una decisión real de mi proyecto de banca.",
+  demoP:"Elige la regla que decide qué registros son la misma persona.",
   rNone:"Sin regla", rEmail:"Mismo email", rRut:"Mismo RUT",
   c1T:"Cliente 360 para un banco, con un agente que dice a quién llamar",
   c1P:"Los clientes de un banco están repartidos entre el CRM y el core bancario, con el RUT escrito de formas distintas. Los unifiqué en Data 360, calculé saldo e inactividad, y armé un agente de Agentforce que le entrega al ejecutivo una lista de llamadas y un guion.",
@@ -52,7 +59,7 @@ const es = {
   e2w:"Marzo 2023 a septiembre 2025", 
   e2a:"Reemplacé Process Builders heredados por más de 15 Flows, con cerca de 25% menos esfuerzo de mantenimiento.",
   e2b:"Desarrollé un LWC para que usuarios de comunidad carguen, versionen y eliminen archivos de casos.",
-  e2c:"Segmenté a más de 50.000 suscriptores en Marketing Cloud con SQL.",
+  e2c:"Segmenté a más de 50.000 suscriptores con SQL y optimicé más de 100 reportes y 20 dashboards.",
   e3t:"Desarrollador web, freelance y Samsung", e3w:"2019 a 2023", e3:"Más de 40 proyectos web y de marketing digital para pymes, con WordPress, Shopify y las pasarelas de pago Webpay y Flow.",
   qT:"Certificaciones", qL:"Revísalas en mi perfil de Trailblazer", qN:"Ahora preparo AIforce Foundations, camino a Application Architect.",
   kT:"¿Tienes un proyecto o un cargo Salesforce en mente? Escríbeme.", kN:"Marcelo Gaete, Chile."
@@ -133,6 +140,115 @@ document.querySelectorAll('[data-rule]').forEach(b => b.addEventListener('click'
   drawRecords();
 }));
 
+// ---------- Tabs. Each game has the colour of its project. ----------
+const from = {
+  bank:{l:'#work', en:['From my project','Customer 360 for a bank'], es:['Es de mi proyecto','Cliente 360 para un banco']},
+  chile:{l:'#ai', en:['From my','AI projects with Chilean data'], es:['Es de mis','proyectos de IA con datos chilenos']},
+  buy:{l:'#distribuya', en:['From my project','DistribuYa'], es:['Es de mi proyecto','DistribuYa']},
+  call:{l:'#work', en:['From my project','Customer 360 for a bank'], es:['Es de mi proyecto','Cliente 360 para un banco']}
+};
+let game = 'bank';
+function setGame(g) {
+  game = g;
+  document.body.dataset.game = g;
+  document.querySelectorAll('[data-game]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.game === g); });
+  document.querySelectorAll('.game').forEach(d => d.hidden = d.id !== 'g-' + g);
+  const [a, b] = from[g][lang];
+  document.getElementById('fromT').textContent = a;
+  const link = document.getElementById('fromL');
+  link.textContent = b; link.href = from[g].l;
+}
+document.querySelectorAll('button[data-game]').forEach(b => b.addEventListener('click', () => setGame(b.dataset.game)));
+
+// ---------- Two quizzes. ok = index of the right option. ----------
+const quizzes = {
+  chile:[
+    {q:'«filo, déjalo así nomás»', ok:1,
+     es:{o:['Sí, dale','No, olvídalo'], w:'Es un no. Uno de los modelos lo leyó como un sí.'},
+     en:{o:['Yes, go ahead','No, forget it'], w:'It is a no. One of the models read it as a yes.'}},
+    {q:'«no si voy»', ok:0,
+     es:{o:['Sí va','No va','No sabe si va'], w:'Sí va. Dos de los tres modelos no lo tomaron como confirmación.'},
+     en:{o:['Coming','Not coming','Not sure yet'], w:'They are coming. Two of the three models missed the confirmation.'}},
+    {q:'«una gamba»', ok:2, ctx:{es:'Vendiendo un auto', en:'While selling a car'},
+     es:{o:['$100','$1.000','$100.000'], w:'En un auto son $100.000. Solo uno de los tres modelos anotó el monto.'},
+     en:{o:['100 pesos','1,000 pesos','100,000 pesos'], w:'For a car, it is 100,000 pesos. Only one of the three models wrote the amount down.'}},
+    {q:'«después de once»', ok:1, ctx:{es:'Pidiendo hora en la barbería', en:'Booking a haircut'},
+     es:{o:['Después de las 11:00','Después de tomar once'], w:'Sin «las», lo más probable es después de tomar once. Dos modelos anotaron las 11:00 sin preguntar.'},
+     en:{o:['After 11:00','After afternoon tea'], w:'“Once” is also the Chilean afternoon tea. Two models booked 11:00 without asking.'}}
+  ],
+  buy:[
+    {q:{es:'Cada cliente ve su propio precio', en:'Each customer sees their own price'}, ok:0,
+     es:{w:'Ya viene en B2B Commerce. Yo lo había programado en Apex y sobraba.'}, en:{w:'B2B Commerce already does it. I had written it in Apex, and it was not needed.'}},
+    {q:{es:'Repetir el pedido de la semana pasada', en:'Repeat last week\'s order'}, ok:0,
+     es:{w:'Ya viene listo, junto con el historial de pedidos.'}, en:{w:'It comes ready, along with the order history.'}},
+    {q:{es:'Si el pedido supera el crédito, decide quién aprueba según cuánto se pasa', en:'If an order exceeds the credit limit, choose the approver by how far over it is'}, ok:1,
+     es:{w:'Esto sí es propio del negocio. Fue lo único que dejé a medida.'}, en:{w:'This one is specific to the business. It is the only part I kept custom.'}},
+    {q:{es:'Un cliente con varias sucursales', en:'One customer with several branches'}, ok:0,
+     es:{w:'Ya viene. Menos código que mantener.'}, en:{w:'Already there. Less code to maintain.'}}
+  ]
+};
+const ui = {
+  es:{next:'Siguiente', end:'Ver resultado', again:'Jugar de nuevo', yes:'¡Bien!', no:'No era esa.', buy:['Usar lo estándar','Escribir código'], of:'de',
+    chile:['Tranquilo, a la IA también le costó.','Nada mal. Ya puedes pedir hora en la barbería.','Hablas chileno.'],
+    buy3:['Cuidado, vas a mantener mucho código.','Buen criterio, con una que se escapó.','Piensas como arquitecto.']},
+  en:{next:'Next', end:'See my score', again:'Play again', yes:'Right!', no:'Not that one.', buy:['Use the standard','Write code'], of:'of',
+    chile:['Don\'t worry, AI struggled too.','Not bad. You can book a haircut in Chile.','You speak Chilean.'],
+    buy3:['Careful, that is a lot of code to maintain.','Good judgment, one slipped by.','You think like an architect.']}
+};
+const state = {chile:{i:0, s:0, pick:null}, buy:{i:0, s:0, pick:null}};
+function drawQuiz(id, focus) {
+  const host = document.querySelector(`[data-quiz=${id}]`), st = state[id], list = quizzes[id], t = ui[lang];
+  host.replaceChildren();
+  if (st.i >= list.length) {
+    host.append(el('p', 'score', `${st.s} ${t.of} ${list.length}`), el('p', 'why', (id === 'chile' ? t.chile : t.buy3)[st.s === list.length ? 2 : st.s >= list.length - 1 ? 1 : 0]));
+    const b = el('button', 'go', t.again); b.type = 'button';
+    b.onclick = () => { state[id] = {i:0, s:0, pick:null}; drawQuiz(id, true); };
+    host.append(b); if (focus) b.focus();
+    return;
+  }
+  const c = list[st.i], l = c[lang];
+  if (c.ctx) host.append(el('p', 'ctx', c.ctx[lang]));
+  host.append(el('p', id === 'chile' ? 'bubble' : 'ask', typeof c.q === 'string' ? c.q : c.q[lang]));
+  const opts = el('div', 'opts');
+  (l.o || t.buy).forEach((o, k) => {
+    const b = el('button', '', o); b.type = 'button';
+    if (st.pick !== null) { b.disabled = true; if (k === c.ok) b.className = 'right'; else if (k === st.pick) b.className = 'wrong'; }
+    b.onclick = () => { st.pick = k; if (k === c.ok) st.s++; drawQuiz(id, true); };
+    opts.append(b);
+  });
+  host.append(opts);
+  const why = el('p', 'why'); why.setAttribute('aria-live', 'polite');
+  if (st.pick !== null) why.textContent = (st.pick === c.ok ? t.yes : t.no) + ' ' + l.w;
+  host.append(why);
+  if (st.pick !== null) {
+    const b = el('button', 'go', st.i === list.length - 1 ? t.end : t.next); b.type = 'button';
+    b.onclick = () => { st.i++; st.pick = null; drawQuiz(id, true); };
+    host.append(b); if (focus) b.focus({preventScroll:true});
+  } else if (focus) opts.firstChild.focus({preventScroll:true});
+}
+
+// ---------- Call list. Fictitious customers from the project. ----------
+const people = [['Javiera Muñoz',60020000,79],['Ana Rojas',45015000,105],['Valentina Reyes',27009000,6],['Fernanda Olivares',22007300,88]];
+const sBal = document.getElementById('sBal'), sDay = document.getElementById('sDay');
+function drawCalls() {
+  const es = lang === 'es', b = +sBal.value, d = +sDay.value;
+  document.getElementById('oBal').textContent = es ? `$${b} millones` : `${b} million pesos`;
+  document.getElementById('oDay').textContent = d;
+  let n = 0;
+  document.getElementById('calls').replaceChildren(...people.map(([name, bal, days]) => {
+    const on = bal >= b * 1e6 && days >= d; n += on;
+    const li = el('li', on ? 'on' : '', name);
+    li.append(el('small', '', es ? `$${(bal / 1e6).toFixed(0)} millones, ${days} días` : `${(bal / 1e6).toFixed(0)} million, ${days} days`), el('b', '', on ? (es ? 'Llamar' : 'Call') : (es ? 'Esperar' : 'Wait')));
+    return li;
+  }));
+  document.getElementById('callSay').textContent = b === 20 && d === 60
+    ? (es ? 'Esta es la regla que usé: $20 millones y 60 días. Valentina queda fuera porque movió su cuenta hace 6 días.' : 'This is the rule I used: 20 million and 60 days. Valentina stays out because she used her account 6 days ago.')
+    : n === 4 ? (es ? 'Llamas a todos. Eso ya no es una lista, es spam.' : 'You call everyone. That is not a list, it is spam.')
+    : n === 0 ? (es ? 'No llamas a nadie, y alguien se está yendo del banco.' : 'You call no one, and someone is leaving the bank.')
+    : (es ? `Hoy llamas a ${n}. El banco puede cambiar la regla sin recalcular los datos.` : `You call ${n} today. The bank can change the rule without recalculating the data.`);
+}
+sBal.addEventListener('input', drawCalls); sDay.addEventListener('input', drawCalls);
+
 // ---------- Language ----------
 const btn = document.getElementById('lang');
 function setLang(l) {
@@ -149,7 +265,7 @@ function setLang(l) {
     li.append(link, el('p', '', l === 'es' ? b : a));
     return li;
   }));
-  drawRecords();
+  drawRecords(); setGame(game); drawQuiz('chile'); drawQuiz('buy'); drawCalls();
 }
 btn.addEventListener('click', () => {
   setLang(lang === 'es' ? 'en' : 'es');

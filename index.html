@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marcelo Gaete, Salesforce Technical Lead</title>
-<meta name="claude:search" content="Portfolio of Marcelo Gaete, Salesforce Technical Lead in Chile. Opens with an interactive record-matching demo, then case studies on Data 360, Agentforce and B2B Commerce with the decisions behind them, experience, certifications and contact links. English and Spanish. Yellow, blue and green fields.">
+<meta name="claude:search" content="Portfolio of Marcelo Gaete, Salesforce Technical Lead in Chile. Opens with four small games based on real projects, then case studies on Data 360, Agentforce and B2B Commerce with the decisions behind them, experience, certifications and contact links. English and Spanish. Each project has its own colour.">
 <meta name="description" content="Salesforce Technical Lead in Chile working with Data 360, Agentforce, Flow and Apex. Case studies with the decisions behind them.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Marcelo Gaete, Salesforce Technical Lead">
@@ -35,22 +35,49 @@
         <div><h1>Marcelo Gaete</h1>
         <p class="role">Salesforce Technical Lead</p></div>
       </div>
-      <p class="claim" data-t="h1">I design Salesforce solutions and write down why.</p>
-      <p class="lead" data-t="lead">I work with banking clients at GFT Technologies in Chile, and before that I was at Deloitte. I'm a certified Agentforce Specialist and Data 360 Consultant, and I write code only where the platform falls short.</p>
-      <p class="actions"><a class="btn" data-cv href="assets/CV-Marcelo-Gaete-EN.pdf" data-t="cta">See my CV (PDF)</a> <a class="plain" href="#work" data-t="cta2">See the projects</a></p>
-      <p class="mail"><a href="mailto:marcelogaetemunoz1@gmail.com">marcelogaetemunoz1@gmail.com</a></p>
-      <p class="open" data-t="open">Open to consultant, developer and architect roles. Remote or hybrid, LATAM or global.</p>
+      <p class="claim" data-t="h1">Your data already knows the answer. I teach it to talk.</p>
+      <p class="lead" data-t="lead">I've worked on Salesforce for energy, mining and banking companies in Chile. In my own projects I build with data and AI agents. Here are four ideas to play with.</p>
+      <p class="actions"><a class="btn" data-cv href="assets/CV-Marcelo-Gaete-EN.pdf" data-t="cta">See my CV (PDF)</a> <a class="plain" href="mailto:marcelogaetemunoz1@gmail.com">marcelogaetemunoz1@gmail.com</a></p>
     </div>
-    <section class="demo" aria-labelledby="demoT">
-      <h2 id="demoT" data-t="demoT">Four bank records. How many customers?</h2>
-      <p data-t="demoP">Pick the rule that decides which records are the same person. It is a real decision from my banking project.</p>
-      <div class="rules" role="group" aria-labelledby="demoT">
-        <button type="button" data-rule="none" aria-pressed="true" data-t="rNone">No rule</button>
-        <button type="button" data-rule="email" aria-pressed="false" data-t="rEmail">Same email</button>
-        <button type="button" data-rule="rut" aria-pressed="false" data-t="rRut">Same national ID</button>
+    <section class="demo" aria-label="Games">
+      <div class="tabs" role="group" aria-label="Games">
+        <button type="button" data-game="bank" aria-pressed="true" data-t="t1">Who is who?</button>
+        <button type="button" data-game="chile" aria-pressed="false" data-t="t2">Speak Chilean?</button>
+        <button type="button" data-game="buy" aria-pressed="false" data-t="t3">Build or buy?</button>
+        <button type="button" data-game="call" aria-pressed="false" data-t="t4">Who do I call?</button>
       </div>
-      <div id="records"></div>
-      <p id="verdict" aria-live="polite"></p>
+      <div class="game" id="g-bank">
+        <h2 data-t="demoT">Four bank records. How many customers?</h2>
+        <p data-t="demoP">Pick the rule that decides which records are the same person.</p>
+        <div class="rules" role="group" aria-label="Rule">
+          <button type="button" data-rule="none" aria-pressed="true" data-t="rNone">No rule</button>
+          <button type="button" data-rule="email" aria-pressed="false" data-t="rEmail">Same email</button>
+          <button type="button" data-rule="rut" aria-pressed="false" data-t="rRut">Same national ID</button>
+        </div>
+        <div id="records"></div>
+        <p id="verdict" aria-live="polite"></p>
+      </div>
+      <div class="game" id="g-chile" hidden>
+        <h2 data-t="qzT">A Chilean customer writes. What did they say?</h2>
+        <p data-t="qzP">I gave these phrases to AI models. Let's see if you do better.</p>
+        <div class="quiz" data-quiz="chile"></div>
+      </div>
+      <div class="game" id="g-buy" hidden>
+        <h2 data-t="byT">A distributor wants an online store. Do you build it?</h2>
+        <p data-t="byP">For each request, decide: use what Salesforce already has, or write code.</p>
+        <div class="quiz" data-quiz="buy"></div>
+      </div>
+      <div class="game" id="g-call" hidden>
+        <h2 data-t="clT">A customer goes quiet. When do you call?</h2>
+        <p data-t="clP">Move the rule and see who lands on the call list.</p>
+        <label for="sBal"><span data-t="clB">Balance of at least</span> <output id="oBal"></output></label>
+        <input type="range" id="sBal" min="0" max="60" step="5" value="20">
+        <label for="sDay"><span data-t="clD">Days without activity</span> <output id="oDay"></output></label>
+        <input type="range" id="sDay" min="0" max="120" step="10" value="60">
+        <ul id="calls"></ul>
+        <p id="callSay" aria-live="polite"></p>
+      </div>
+      <p class="from"><span id="fromT"></span> <a id="fromL" href="#work"></a></p>
     </section>
   </main>
 </div>
@@ -95,7 +122,7 @@
   <p class="foot"><a class="btn blue" href="https://github.com/Marcelo-Gaetem-1/cliente-360-bancario" data-t="c1L">Open the repository</a> <span data-t="c1N">Personal project with fictitious data, built and tested in a Developer Edition org.</span></p>
 </section>
 
-<section class="field blue">
+<section class="field blue" id="distribuya">
   <div class="wrap two">
     <div>
       <h2 data-t="c2T">DistribuYa: I built the portal, then recommended not using it</h2>
@@ -111,7 +138,7 @@
   </div>
 </section>
 
-<section class="field yellow" id="ai">
+<section class="field mint" id="ai">
   <div class="wrap ai">
     <h2 data-t="aT">AI projects with Chilean data</h2>
     <p class="aip" data-t="aP">I directed Claude Code on these. I set the question, the data and the limits, and I reviewed the results. The model wrote the code.</p>
@@ -150,10 +177,13 @@
         <li data-t="e1c">Assessed a client's Salesforce org and presented 6 improvement proofs of concept.</li>
       </ul></li>
       <li><h3>Salesforce Consultant, Deloitte</h3><p class="when" data-t="e2w">March 2023 to September 2025</p><ul>
+        <li data-t="e2f">Clients in energy and mining. I started in Marketing Cloud and grew into Sales and Service Cloud.</li>
         <li data-t="e2a">Replaced legacy Process Builders with 15+ Flows, cutting maintenance effort by about 25%.</li>
+        <li data-t="e2d">Took part in the go-live of a Marketing Cloud migration: automations, journeys and monitoring.</li>
+        <li data-t="e2c">Segmented 50,000+ subscribers with SQL, and streamlined 100+ reports and 20 dashboards.</li>
         <li data-t="e2b">Built an LWC for community users to upload, version and delete case files.</li>
-        <li data-t="e2c">Segmented 50,000+ subscribers in Marketing Cloud with SQL.</li>
-      </ul><ul class="tags" aria-label="Tools"><li>Sales Cloud</li><li>Service Cloud</li><li>Marketing Cloud</li><li>Flow</li><li>Apex</li><li>LWC</li></ul></li>
+        <li data-t="e2e">Worked on quoting (CPQ) and approval flows, and standardized contract names across four countries.</li>
+      </ul><ul class="tags" aria-label="Tools"><li>Sales Cloud</li><li>Service Cloud</li><li>Marketing Cloud</li><li>Flow</li><li>Apex</li><li>LWC</li><li>CPQ</li></ul></li>
       <li><h3 data-t="e3t">Web developer, freelance and Samsung</h3><p class="when" data-t="e3w">2019 to 2023</p><p data-t="e3">40+ web and digital marketing projects for small businesses, with WordPress, Shopify and local payment gateways.</p></li>
     </ol>
   </div>
@@ -166,6 +196,10 @@
       <li>Marketing Cloud Engagement Specialist</li>
       <li>Marketing Cloud Engagement Foundations</li>
       <li>Platform Foundations</li>
+      <li><span data-t="ce1">AI Associate (2024, since retired by Salesforce)</span></li>
+      <li>Flosum Certified Professional (2024)</li>
+      <li>Scrum Foundation Professional, CertiProf (2024)</li>
+      <li><span data-t="ce2">Intermediate English, Voxy (2026)</span></li>
     </ul>
     <p><a href="https://www.salesforce.com/trailblazer/mgaete10" data-t="qL">Check them on my Trailblazer profile</a></p>
     <p data-t="qN">Now preparing for AIforce Foundations, on the way to Application Architect.</p>
