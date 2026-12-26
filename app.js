@@ -1,9 +1,9 @@
 {
 // ---------- Text in Spanish. English lives in index.html. ----------
 const es = {
-  skip:"Ir a los proyectos", navWork:"Proyectos", navExp:"Experiencia", navWri:"Documentos", navContact:"Contacto",
-  h1:"Tus datos ya saben la respuesta. Yo les enseño a hablar.",
-  lead:"He trabajado con Salesforce en empresas de energía, minería y banca en Chile. En mis proyectos propios construyo con datos y agentes de IA. Aquí tienes cuatro ideas para jugar.",
+  skip:"Ir a los proyectos", navWork:"Proyectos", navExp:"Experiencia", navMe:"Sobre mí", mT1:"Cuatro registros de Marcelo. ¿Es la misma persona?", mP1:"Después de unificar a miles de clientes, me tocaba a mí.", navContact:"Contacto",
+  h1:"Primero lo pruebo. Después te lo explico en simple.",
+  lead:"Aprendo haciendo, y lo que más disfruto es que otra persona también lo entienda. Así he trabajado con Salesforce en empresas de energía, minería y banca en Chile. Pruébalo tú: cuatro de mis proyectos, convertidos en juegos.",
   cta:"Ver mi CV (PDF)", cvL:"CV (PDF)",
   t1:"¿Quién es quién?", t2:"¿Hablas chileno?", t3:"¿Construir o comprar?", t4:"¿A quién llamo?",
   qzT:"Escribe un cliente chileno. ¿Qué dijo?", qzP:"Les di estas frases a modelos de IA. Veamos si te va mejor.",
@@ -249,6 +249,37 @@ function drawCalls() {
 }
 sBal.addEventListener('input', drawCalls); sDay.addEventListener('input', drawCalls);
 
+// ---------- About me, told as records to unify. ----------
+const me = {
+  es:{go:'Unificar', back:'Separar', say:'Sí. Un solo Marcelo, sin duplicados.', head:'Un perfil: Marcelo Gaete', r:[
+    ['Trabajo','El que pone a prueba','Prueba las cosas antes de prometerlas, con pocos datos y con miles. Si algo tiene un límite, prefiere encontrarlo él y no el cliente.'],
+    ['Equipo','El que explica','Le armó a su equipo un ciclo de sesiones cortas sobre IA, Flows y buen código. Prefiere que cada uno crezca a que dependan de él.'],
+    ['Estudio','El que practica primero','Arma algo, ve cómo se comporta y después lee la teoría. Así nació casi todo lo que hay en esta página.'],
+    ['Después de la pega','El de las zapatillas','Zapatillas, perfumes y Maná. En 2026 viajó solo fuera de Chile por primera vez, a Florianópolis, y volvió decidido a aprender portugués.']]},
+  en:{go:'Unify', back:'Split', say:'Yes. One Marcelo, no duplicates.', head:'One profile: Marcelo Gaete', r:[
+    ['Work','The one who tests','He tries things before promising them, with a few records and with thousands. If something has a limit, he would rather find it before the client does.'],
+    ['Team','The one who explains','He put together a cycle of short sessions for his team on AI, Flows and good code. He prefers people who grow over people who depend on him.'],
+    ['Study','The one who practices first','He builds something, sees how it behaves and reads the theory afterwards. Almost everything on this page started that way.'],
+    ['After work','The one with the sneakers','Sneakers, perfumes and Maná. In 2026 he took his first solo trip abroad, to Florianópolis, and came back determined to learn Portuguese.']]}
+};
+let whole = false;
+const unifyBtn = document.getElementById('unify'), mine = document.getElementById('mine');
+function drawMe() {
+  const m = me[lang], tops = [...mine.querySelectorAll('.bit')].map(e => e.getBoundingClientRect().top);
+  mine.className = whole ? 'one' : '';
+  mine.replaceChildren(...(whole ? [el('strong', '', m.head)] : []), ...m.r.map(([src, t, p]) => {
+    const d = el('div', 'bit'), b = el('div');
+    b.append(el('h3', '', t), el('p', '', p));
+    d.append(el('i', '', src), b);
+    return d;
+  }));
+  unifyBtn.textContent = whole ? m.back : m.go;
+  document.getElementById('unified').textContent = whole ? m.say : '';
+  if (!tops.length || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  mine.querySelectorAll('.bit').forEach((e, i) => { const d = tops[i] - e.getBoundingClientRect().top; if (d) e.animate([{transform:`translateY(${d}px)`}, {transform:'none'}], {duration:420, easing:'cubic-bezier(.2,.8,.2,1)'}); });
+}
+unifyBtn.addEventListener('click', () => { whole = !whole; drawMe(); });
+
 // ---------- Language ----------
 const btn = document.getElementById('lang');
 function setLang(l) {
@@ -265,7 +296,7 @@ function setLang(l) {
     li.append(link, el('p', '', l === 'es' ? b : a));
     return li;
   }));
-  drawRecords(); setGame(game); drawQuiz('chile'); drawQuiz('buy'); drawCalls();
+  drawRecords(); setGame(game); drawQuiz('chile'); drawQuiz('buy'); drawCalls(); drawMe();
 }
 btn.addEventListener('click', () => {
   setLang(lang === 'es' ? 'en' : 'es');

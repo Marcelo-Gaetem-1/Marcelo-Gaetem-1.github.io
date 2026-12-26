@@ -43,7 +43,7 @@ nav a:hover{text-decoration:underline}
 .mail{margin-top:14px;overflow-wrap:anywhere}
 .exp ol ul:not(.tags){margin:8px 0 0;padding-left:1.1em}
 .exp ol ul:not(.tags) li{padding:2px 0}
-.claim{font:700 clamp(2.6rem,5.4vw,4.5rem)/1.02 Familjen,sans-serif;letter-spacing:-.03em;margin-top:28px;text-wrap:balance}
+.claim{font:700 clamp(2.5rem,5vw,4.2rem)/1.03 Familjen,sans-serif;letter-spacing:-.03em;margin-top:28px;text-wrap:balance}
 .lead{font-size:1.15rem;line-height:1.55;margin-top:16px;max-width:34em}
 .actions{margin-top:28px}
 .open{margin-top:20px;max-width:30em}
@@ -127,6 +127,19 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#15202e;border:1px s
 .field{color:#fff}
 .blue.field{background:var(--blue)}
 .green.field{background:var(--green)}
+.coral.field{background:var(--coral);color:var(--ink)}
+.field.coral :focus-visible,.field.mint :focus-visible{outline-color:var(--ink)}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(24px,5vw,72px);padding-block:clamp(56px,7vw,96px)}
+.me>div>p{margin-top:16px;font-size:1.1rem}
+#unify{margin-top:24px;border:0;font:700 1.05rem Atkinson,sans-serif;min-height:50px;cursor:pointer}
+#unified{font:700 1.4rem/1.25 Familjen,sans-serif;min-height:2.5em}
+#mine{display:grid;gap:16px;align-content:start;min-height:560px}
+#mine.one{gap:3px;background:var(--green);color:#fff;padding:12px;border-radius:6px}
+#mine strong{padding:2px 4px 8px;font-size:1.05rem}
+.bit{display:grid;grid-template-columns:7rem minmax(0,1fr);background:#fff;color:var(--ink);border-radius:4px;overflow:hidden}
+.bit i{font-style:normal;font-weight:700;font-size:.95rem;line-height:1.2;display:grid;place-items:center;text-align:center;padding:8px;background:var(--ink);color:#fff}
+.bit>div{padding:14px 18px}
+.bit p{margin-top:4px}
 .mint.field{background:var(--mint);color:var(--ink)}
 .ai{padding-block:clamp(56px,7vw,96px)}
 .aip{margin-top:16px;max-width:38em;font-size:1.1rem}
@@ -153,7 +166,7 @@ footer h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:17em}
 .small{margin-top:56px}
 
 @media(max-width:860px){
-  .intro,.casehead,.two,.exp,.next{grid-template-columns:minmax(0,1fr)}
+  .intro,.casehead,.two,.exp,.next,.me{grid-template-columns:minmax(0,1fr)}
   .rows{grid-template-columns:minmax(0,1fr)}
   .facts,.trio{grid-template-columns:minmax(0,1fr)}
   .dec thead{position:absolute;left:-999px}
@@ -161,10 +174,14 @@ footer h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:17em}
   .dec td,.dec td:first-child,.dec td:nth-child(2){display:block;width:auto;border:0;padding:2px 0}
 }
 @media(max-width:480px){
+  .bit{grid-template-columns:5.4rem minmax(0,1fr)}
+  .bit>div{padding:12px 14px}
   .top{position:relative}
   .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .game{min-height:0}
-  nav{gap:4px 12px;font-size:16px}
+  nav{flex-basis:100%;gap:4px 12px;font-size:16px}
+  .name{min-height:44px}
+  #unified{min-height:0}
   #lang{position:absolute;top:14px;right:16px}
   .rec{grid-template-columns:3.8rem minmax(0,1fr)}
   .rec b{grid-column:2}
