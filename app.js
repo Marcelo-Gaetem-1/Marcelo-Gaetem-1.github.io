@@ -56,11 +56,11 @@ const es = {
   e1d:"Trabajo en dos proyectos hipotecarios, renegociación y simulación de crédito, que incluyen una prueba de concepto de verificación y consentimiento de clientes.",
   e1e:"Estoy a cargo del lado Salesforce de una herramienta que automatiza las pruebas de QA con IA.",
   e1c:"Hice un diagnóstico de la org Salesforce de un cliente y presenté 6 pruebas de concepto de mejora.",
-  e2w:"Marzo 2023 a septiembre 2025", 
+  e2w:"Marzo 2023 a octubre 2025", 
   e2a:"Reemplacé Process Builders heredados por más de 15 Flows, con cerca de 25% menos esfuerzo de mantenimiento.",
   e2b:"Desarrollé un LWC para que usuarios de comunidad carguen, versionen y eliminen archivos de casos.",
   e2c:"Segmenté a más de 50.000 suscriptores con SQL y optimicé más de 100 reportes y 20 dashboards.",
-  e3t:"Desarrollador web, freelance y Samsung", e3w:"2019 a 2023", e3:"Más de 40 proyectos web y de marketing digital para pymes, con WordPress, Shopify y las pasarelas de pago Webpay y Flow.",
+  e3t:"Desarrollador web, freelance y Samsung", e3w:"2019 a 2022", e3:"Más de 40 proyectos web y de marketing digital para pymes, con WordPress, Shopify y las pasarelas de pago Webpay y Flow.",
   qT:"Certificaciones", qL:"Revísalas en mi perfil de Trailblazer", qN:"Ahora preparo AIforce Foundations, camino a Application Architect.",
   kT:"¿Tienes un proyecto o un cargo Salesforce en mente? Escríbeme.", kN:"Marcelo Gaete, Chile."
 };
