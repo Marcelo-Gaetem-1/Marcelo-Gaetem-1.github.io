@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcelo Gaete, Salesforce Technical Lead</title>
+<meta name="claude:search" content="Portfolio of Marcelo Gaete, Salesforce Technical Lead in Chile. Opens with an interactive record-matching demo, then case studies on Data 360, Agentforce and B2B Commerce with the decisions behind them, experience, certifications and contact links. English and Spanish. Yellow, blue and green fields.">
+<meta name="description" content="Salesforce Technical Lead in Chile working with Data 360, Agentforce, Flow and Apex. Case studies with the decisions behind them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marcelo Gaete, Salesforce Technical Lead">
+<meta property="og:description" content="Case studies in Data 360, Agentforce and B2B Commerce, with the decisions behind them.">
+<meta property="og:url" content="https://marcelo-gaetem-1.github.io/">
+<meta property="og:image" content="https://marcelo-gaetem-1.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work" data-t="skip">Skip to the projects</a>
+<div class="hero">
+  <header class="wrap top">
+    <a class="name" href="#home" aria-label="Marcelo Gaete">MG</a>
+    <nav aria-label="Main">
+      <a href="#work" data-t="navWork">Projects</a>
+      <a href="#writing" data-t="navWri">Documents</a>
+      <a href="#experience" data-t="navExp">Experience</a>
+      <a href="#contact" data-t="navContact">Contact</a>
+      <button id="lang" type="button" lang="es">Español</button>
+    </nav>
+  </header>
+  <main class="wrap intro" id="home">
+    <div class="pitch">
+      <div class="who">
+        <img src="assets/marcelo.jpg" width="399" height="399" alt="">
+        <div><h1>Marcelo Gaete</h1>
+        <p class="role">Salesforce Technical Lead</p></div>
+      </div>
+      <p class="claim" data-t="h1">I design Salesforce solutions and write down why.</p>
+      <p class="lead" data-t="lead">I work with banking clients at GFT Technologies in Chile, and before that I was at Deloitte. I'm a certified Agentforce Specialist and Data 360 Consultant, and I write code only where the platform falls short.</p>
+      <p class="actions"><a class="btn" data-cv href="assets/CV-Marcelo-Gaete-EN.pdf" data-t="cta">See my CV (PDF)</a> <a class="plain" href="#work" data-t="cta2">See the projects</a></p>
+      <p class="mail"><a href="mailto:marcelogaetemunoz1@gmail.com">marcelogaetemunoz1@gmail.com</a></p>
+      <p class="open" data-t="open">Open to consultant, developer and architect roles. Remote or hybrid, LATAM or global.</p>
+    </div>
+    <section class="demo" aria-labelledby="demoT">
+      <h2 id="demoT" data-t="demoT">Four bank records. How many customers?</h2>
+      <p data-t="demoP">Pick the rule that decides which records are the same person. It is a real decision from my banking project.</p>
+      <div class="rules" role="group" aria-labelledby="demoT">
+        <button type="button" data-rule="none" aria-pressed="true" data-t="rNone">No rule</button>
+        <button type="button" data-rule="email" aria-pressed="false" data-t="rEmail">Same email</button>
+        <button type="button" data-rule="rut" aria-pressed="false" data-t="rRut">Same national ID</button>
+      </div>
+      <div id="records"></div>
+      <p id="verdict" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+
+<section class="wrap case" id="work">
+  <div class="casehead">
+    <div><h2 data-t="c1T">Customer 360 for a bank, with an agent that says who to call</h2><ul class="tags" aria-label="Tools"><li>Data 360</li><li>Agentforce</li><li>Prompt Builder</li><li>Flow</li><li>Amazon S3</li></ul></div>
+    <p data-t="c1P">A bank's customers are split between the CRM and the core banking system, with the national ID typed in different formats. I unified them in Data 360, calculated balance and inactivity, and built an Agentforce agent that gives the relationship manager a call list and a script.</p>
+  </div>
+  <figure class="video">
+    <video controls preload="none" poster="assets/demo-poster.jpg" playsinline aria-label="Customer 360 demo, 65 seconds"><source src="assets/demo.mp4" type="video/mp4"></video>
+    <figcaption data-t="c1V">Demo, 65 seconds, no sound. The agent answers in Spanish, with English subtitles.</figcaption>
+  </figure>
+  <dl class="facts">
+    <div class="big"><dt data-t="f1">source records resolved into 6,358 customers</dt><dd data-n="8786">8,786</dd></div>
+    <div><dt data-t="f2">accounts added up, identical to the peso against a separate Python calculation</dt><dd data-n="7727">7,727</dd></div>
+    <div><dt data-t="f3">design decisions on record, with what I ruled out</dt><dd>39</dd></div>
+  </dl>
+  <h3 data-t="dT">Decisions that shaped it</h3>
+  <table class="dec">
+    <thead><tr><th data-t="dA">What I chose</th><th data-t="dB">What I ruled out</th><th data-t="dC">Why</th></tr></thead>
+    <tbody>
+      <tr><td data-t="d1a">Match customers by national ID only</td><td data-t="d1b">Matching by email</td><td data-t="d1c">In banking, merging two different people is worse than leaving one duplicated.</td></tr>
+      <tr><td data-t="d2a">Security in the data layer</td><td data-t="d2b">Security in the agent's prompt</td><td data-t="d2c">The agent's actions filter by the user who is asking. I tested it by trying to get around it as a real, non-admin manager.</td></tr>
+      <tr><td data-t="d3a">Daily file with full refresh</td><td data-t="d3b">Upsert</td><td data-t="d3c">With upsert, a customer who leaves the bank would stay in the data forever.</td></tr>
+      <tr><td data-t="d4a">An alert that is allowed to fail</td><td data-t="d4b">Flow with no fault path</td><td data-t="d4c">At scale, a failed alert rolled back the balance of 43 customers. Now the balance is saved either way.</td></tr>
+    </tbody>
+  </table>
+  <figure class="arch">
+    <a href="assets/architecture.webp"><img src="assets/architecture.webp" width="2000" height="1088" loading="lazy" alt="Architecture: Salesforce CRM and Amazon S3 feed Data 360, which writes balance and inactivity to Contact; a Flow creates tasks and an Agentforce agent answers the relationship manager."></a>
+    <figcaption data-t="archC">Architecture, labelled in Spanish. Select it to see it full size.</figcaption>
+  </figure>
+  <div class="next">
+    <h3 data-t="nT">What I would change in production</h3>
+    <ul>
+      <li data-t="n1">Validate the ID's check digit. Today only its length is checked.</li>
+      <li data-t="n2">Keep the configuration as metadata and deploy it through a pipeline.</li>
+      <li data-t="n3">Replace the simulated file with the real core banking integration.</li>
+      <li data-t="n4">Review the broad Contact permission that Copy Field requires with the security team.</li>
+    </ul>
+  </div>
+  <p class="foot"><a class="btn blue" href="https://github.com/Marcelo-Gaetem-1/cliente-360-bancario" data-t="c1L">Open the repository</a> <span data-t="c1N">Personal project with fictitious data, built and tested in a Developer Edition org.</span></p>
+</section>
+
+<section class="field blue">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="c2T">DistribuYa: I built the portal, then recommended not using it</h2>
+      <ul class="tags" aria-label="Tools"><li>Apex</li><li>LWC</li><li>Experience Cloud</li><li>B2B Commerce</li><li>Platform Events</li></ul>
+      <p class="foot"><a class="btn light" href="https://github.com/Marcelo-Gaetem-1/distribuya" data-t="c2L">Open the repository</a></p>
+    </div>
+    <div class="prose">
+      <p data-t="c2A">DistribuYa is a fictional wholesale distributor that I use to practice architecture. I built its ordering portal with LWC and Apex, and it worked.</p>
+      <p data-t="c2B">Then I compared it with B2B Commerce, requirement by requirement. The standard product covered everything except the tiered credit approval, and it reused my products, price book and accounts without rework.</p>
+      <p data-t="c2C">So the decision was to adopt the standard storefront and keep custom only the credit approval, which has 22 Apex tests behind it.</p>
+      <p data-t="c2D">I also tested three ERP integrations with no custom code: approved orders going out, stock coming in through REST, and bulk stock loads. The reasoning is in 10 architecture decision records.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap more" id="writing">
+  <h2 data-t="wT">How I think, on paper</h2>
+  <ul class="rows">
+    <li><a href="https://github.com/Marcelo-Gaetem-1/cliente-360-bancario/blob/main/docs/decisiones.md" data-t="w1t">39 decisions behind the Customer 360</a><p data-t="w1">Each one with the options I dropped and what I tested. In Spanish.</p></li>
+    <li><a href="https://github.com/Marcelo-Gaetem-1/distribuya/blob/main/docs/architecture/fit-gap-analysis-portal.md" data-t="w2t">Build or buy: the B2B portal</a><p data-t="w2">B2B Commerce against custom LWC, requirement by requirement.</p></li>
+    <li><a href="https://github.com/Marcelo-Gaetem-1/distribuya/tree/main/docs/architecture/adr" data-t="w3t">Architecture decision records</a><p data-t="w3">Pricing, credit approval, stock, security and integration events.</p></li>
+    <li><a href="https://github.com/Marcelo-Gaetem-1/distribuya/blob/main/docs/lessons-learned.md" data-t="w4t">Lessons learned</a><p data-t="w4">What went wrong while building DistribuYa and what I took from it.</p></li>
+  </ul>
+</section>
+
+<section class="wrap more">
+  <h2 data-t="mT">Smaller builds</h2>
+  <ul class="rows" id="more"></ul>
+</section>
+
+<section class="wrap exp" id="experience">
+  <div>
+    <h2 data-t="eT">Experience</h2>
+    <ol>
+      <li><h3>Salesforce Technical Lead, GFT Technologies</h3><p class="when" data-t="e1w">October 2025 to today</p><ul>
+        <li data-t="e1a">Led 3 developers on the move of a major Chilean bank's treasury processes into Salesforce, from design to MVP.</li>
+        <li data-t="e1b">Led the final stage and release of an Experience Cloud portal where cash-in-transit companies load and reconcile their movements with the bank through an API. It is live in production.</li>
+        <li data-t="e1d">Working on two mortgage projects, renegotiation and credit simulation, including a proof of concept for customer verification and consent.</li>
+        <li data-t="e1e">Handling the Salesforce side of a tool that automates QA testing with AI.</li>
+        <li data-t="e1c">Assessed a client's Salesforce org and presented 6 improvement proofs of concept.</li>
+      </ul></li>
+      <li><h3>Salesforce Consultant, Deloitte</h3><p class="when" data-t="e2w">March 2023 to September 2025</p><ul>
+        <li data-t="e2a">Replaced legacy Process Builders with 15+ Flows, cutting maintenance effort by about 25%.</li>
+        <li data-t="e2b">Built an LWC for community users to upload, version and delete case files.</li>
+        <li data-t="e2c">Segmented 50,000+ subscribers in Marketing Cloud with SQL.</li>
+      </ul><ul class="tags" aria-label="Tools"><li>Sales Cloud</li><li>Service Cloud</li><li>Marketing Cloud</li><li>Flow</li><li>Apex</li><li>LWC</li></ul></li>
+      <li><h3 data-t="e3t">Web developer, freelance and Samsung</h3><p class="when" data-t="e3w">2019 to 2023</p><p data-t="e3">40+ web and digital marketing projects for small businesses, with WordPress, Shopify and local payment gateways.</p></li>
+    </ol>
+  </div>
+  <div>
+    <h2 data-t="qT">Certifications</h2>
+    <ul class="certs">
+      <li class="k">Agentforce Specialist</li>
+      <li class="k">Data 360 Consultant</li>
+      <li>Marketing Cloud Engagement Administrator</li>
+      <li>Marketing Cloud Engagement Specialist</li>
+      <li>Marketing Cloud Engagement Foundations</li>
+      <li>Platform Foundations</li>
+    </ul>
+    <p><a href="https://www.salesforce.com/trailblazer/mgaete10" data-t="qL">Check them on my Trailblazer profile</a></p>
+    <p data-t="qN">Now preparing for AIforce Foundations, on the way to Application Architect.</p>
+  </div>
+</section>
+
+<footer class="field green" id="contact">
+  <div class="wrap">
+    <h2 data-t="kT">Have a Salesforce project or role in mind? Write to me.</h2>
+    <p class="links"><a class="btn light" href="mailto:marcelogaetemunoz1@gmail.com">marcelogaetemunoz1@gmail.com</a> <a class="plain" data-cv href="assets/CV-Marcelo-Gaete-EN.pdf" data-t="cvL">CV (PDF)</a> <a class="plain" href="https://www.linkedin.com/in/marcelo-gaete-492195190/">LinkedIn</a> <a class="plain" href="https://github.com/Marcelo-Gaetem-1">GitHub</a> <a class="plain" href="https://www.salesforce.com/trailblazer/mgaete10">Trailblazer</a></p>
+    <p class="small" data-t="kN">Marcelo Gaete, Chile.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
